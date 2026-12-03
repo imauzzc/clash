@@ -2,6 +2,9 @@
 # Referenced from config/Home_Routing_v3.ini, placed before YouTube.list.
 
 DOMAIN-KEYWORD,gemini
-DOMAIN-SUFFIX,googleapis.com
+DOMAIN,daily-cloudcode-pa.googleapis.com
+DOMAIN,cloudcode-pa.googleapis.com
+DOMAIN,autopush-cloudcode-pa.googleapis.com
+DOMAIN,aicode.googleapis.com
 # Google certificate validation; polluted DNS otherwise matches GEOIP,CN and times out.
 DOMAIN-SUFFIX,pki.goog
