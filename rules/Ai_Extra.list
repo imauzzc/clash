@@ -8,3 +8,8 @@ DOMAIN,autopush-cloudcode-pa.googleapis.com
 DOMAIN,aicode.googleapis.com
 # Google certificate validation; polluted DNS otherwise matches GEOIP,CN and times out.
 DOMAIN-SUFFIX,pki.goog
+
+# Additional Google AI / API destinations.
+DOMAIN,googleapis.cn
+DOMAIN,xn--ngstr-lra8j.com
+DOMAIN,xn--ngstr-cn-8za9o.com
