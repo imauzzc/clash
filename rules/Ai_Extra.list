@@ -1,5 +1,5 @@
 # AI platform destinations not covered by ACL4SSR AI.list.
-# Referenced from config/Home_Routing_v3.ini, placed before YouTube.list.
+# Referenced from config/Home_Routing_v5.ini, placed before YouTube.list.
 
 DOMAIN-KEYWORD,gemini
 DOMAIN,daily-cloudcode-pa.googleapis.com
