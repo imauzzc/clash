@@ -25,9 +25,9 @@ DNS 由 MiSub 内置生成器或「设置 → 服务集成 → DNS 覆写」管�
 
 ```text
 config/Home_Routing.ini   主配置
-rules/Ai_Extra.list          AI 平台补充域名（Gemini、Google API）
-rules/                       Emby、私享空间、Telegram 分区列表
-docs/                        地区组与 Telegram 分区说明
+rules/AI_Platforms.list    AI 平台分流（Gemini、Claude、ChatGPT、反重力）
+rules/                     Emby、私享空间、Telegram 分区列表
+docs/                      地区组与 Telegram 分区说明
 ```
 
 ## 许可
