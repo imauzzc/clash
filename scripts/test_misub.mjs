@@ -60,7 +60,10 @@ for (const isChinaClient of [false,true]) {
         for (const label of [...regions, 'UK London']) assert(groups.get(name).includes(label), name + ' lost ' + label);
     }
     for (const label of taiwan) assert(groups.get('🇨🇳 台湾自动测速').includes(label));
-    assert.deepEqual(groups.get('🌐 非港自动'), [...regions.slice(1), ...taiwan]);
+    const auto = groups.get('♻️ 自动选择');
+    for (const label of [...regions.slice(0,5), ...taiwan]) assert(auto.includes(label), label);
+    assert(!auto.includes('US 2'));
+    assert.equal(groups.get('🚀 节点选择')[0], '♻️ 自动选择');
     assert.equal(groups.get('🐟 漏网之鱼')[0], '🇺🇲 美国节点');
     const dns = cfg['proxy-groups'].find(g => g.name === '🌐 DNS 出口');
     assert.equal(dns.interval, 600);
