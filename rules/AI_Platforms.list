@@ -1,5 +1,5 @@
 # AI platforms — self-maintained. Covers only Gemini / Claude / ChatGPT / Antigravity.
-# Explicit domains only. Match before GitHub, advertising and generic service rules.
+# Explicit domains only. Ads first, followed by AI, GitHub and generic service rules.
 
 # === Gemini / Google AI ===
 DOMAIN,ai.google.dev
@@ -62,7 +62,7 @@ DOMAIN,openai-api.arkoselabs.com
 DOMAIN-SUFFIX,client-api.arkoselabs.com
 DOMAIN-SUFFIX,featuregates.org
 # Voice mode real-time transport.
-DOMAIN-SUFFIX,livekit.cloud
+DOMAIN-SUFFIX,chatgpt.livekit.cloud
 
 # === Antigravity / Code Assist / Vertex AI ===
 DOMAIN-SUFFIX,antigravity.google

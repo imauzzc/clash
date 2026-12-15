@@ -2,7 +2,7 @@
 
 Telegram 按**目标 IP** 分流。同一账号的消息、媒体、通话会连到不同数据中心，域名也看不出机房位置，所以这里只用 IP 归类。
 
-地区和主兜底规则分三份，均在 `config/Home_Routing.ini` 中引用，位置在局域网直连之后、AI、GitHub、白名单、广告及通用规则 之前。
+地区和主兜底规则分三份，均在 `config/Home_Routing.ini` 中引用，位置在广告拦截之后、AI 和 GitHub 之前。
 
 | 规则文件 | 策略组 | 默认出口 |
 |---|---|---|
@@ -35,7 +35,7 @@ Telegram 按**目标 IP** 分流。同一账号的消息、媒体、通话会连
 
 ## 顺序要求
 
-- 先匹配 APAC、US，再匹配 Other、`Telegram_Compat.list` 和 `GEOSITE,telegram`。兼容表仅补充原 ACL4SSR Telegram 列表中的三个宽网段，可能覆盖非 Telegram 地址。保留 Other 中的明确域名，不再按 telegram 子串匹配。
+- 先匹配 APAC、US，再匹配 Other 和 `GEOSITE,telegram`。移除三个旧兼容网段后，未列出的地址按后续规则分流。保留 Other 中的明确域名，不再按 telegram 子串匹配。
 - 兜底列表内的官方 CIDR 与地区段存在重叠，这是有意的安全网设计；首匹配生效，地区段先命中。
 - 同一列表内不要放被前面更宽网段覆盖的 CIDR，那类规则永远不会生效。
 - 全部 `IP-CIDR` / `IP-CIDR6` 保留 `no-resolve`，避免为域名额外触发解析。

@@ -1,6 +1,6 @@
 # Telegram APAC destination routing; reviewed 2026-10-16.
 # Evidence and limits: ../docs/Telegram-routing.md
-# Location is inferred, not guaranteed. Keep these rules before Other and Telegram_Compat.
+# Location is inferred, not guaranteed. Keep these rules before Telegram_Other.
 IP-CIDR,91.108.16.0/22,no-resolve
 IP-CIDR,91.108.56.0/23,no-resolve
 IP-CIDR,149.154.168.0/22,no-resolve

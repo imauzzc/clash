@@ -1,0 +1,43 @@
+name: Validate routing
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 22 * * 0'
+
+permissions:
+  contents: read
+
+jobs:
+  routing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/validate_rules.py
+      - name: Check out tested MiSub revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: imzyb/MiSub
+          ref: bdb6bc3411d78103cff84937526d592545b7af39
+          path: .ci/misub
+          persist-credentials: false
+      - name: Test both conversion routes with synthetic nodes
+        run: |
+          npm install --prefix .ci --ignore-scripts --no-audit --no-fund js-yaml@4.1.1
+          node scripts/test_misub.mjs
+  upstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare Telegram CIDRs and verify GeoSite categories
+        run: |
+          curl -fsSL --retry 3 --max-time 45 https://core.telegram.org/resources/cidr.txt -o "$RUNNER_TEMP/cidr.txt"
+          curl -fsSL --retry 3 --max-time 60 https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat -o "$RUNNER_TEMP/geosite.dat"
+          python3 scripts/validate_rules.py --telegram "$RUNNER_TEMP/cidr.txt" --geosite "$RUNNER_TEMP/geosite.dat"

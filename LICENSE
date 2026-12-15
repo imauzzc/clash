@@ -16,10 +16,10 @@ ACL4SSR 项目采用 CC BY-SA 4.0，原作者及贡献者保留其作品的权�
 - config/Home_Routing.ini 源自 ACL4SSR_Online_Mini_Ai.ini。调整了策略组、
   地区筛选和匹配顺序，加入本仓库的业务规则与 Mihomo GEO 分类。
   https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/config/ACL4SSR_Online_Mini_Ai.ini
-- rules/LocalAreaNetwork.list 沿用原局域网规则的网段覆盖及路由器管理域名，
-  重新分组，移除项目标记和冗余 IPv6 网段，补充 home.arpa。
+- rules/LocalAreaNetwork.list 沿用原局域网规则的网段覆盖，
+  重新分组，移除厂商域名、项目标记和冗余 IPv6 网段，补充 home.arpa。
   https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/LocalAreaNetwork.list
-- rules/Telegram_Compat.list 从 Telegram 列表选取三个兼容网段，放在地区规则之后。
+- 早期版本从 Telegram 列表选取的三个兼容网段已移除。
   https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Telegram.list
 
 上述链接用于注明来源。客户端另行下载的 GeoSite 和 GeoIP 数据库由各自项目授权。

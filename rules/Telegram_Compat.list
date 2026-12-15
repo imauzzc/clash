@@ -1,5 +1,0 @@
-# Extra ranges from ACL4SSR/Clash/Telegram.list (https://github.com/ACL4SSR/ACL4SSR).
-# Match only after APAC, US and Telegram_Other. These broad ranges preserve legacy coverage.
-IP-CIDR,91.108.0.0/16,no-resolve
-IP-CIDR,95.161.64.0/20,no-resolve
-IP-CIDR,109.239.140.0/24,no-resolve
