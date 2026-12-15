@@ -19,15 +19,15 @@ https://raw.githubusercontent.com/imauzzc/clash/main/config/Home_Routing.ini
 1. 先拦截指定 ULA 前缀，再处理局域网、Google 国内例外、私享空间与 Emby。
 2. [Telegram 分区](docs/Telegram-routing.md)优先于通用 Telegram 规则。AI 使用明确域名和后缀，GitHub 在微软之前单独分流。
 3. 先按 UnBan 放行例外，再由 `GEOSITE,category-ads-all` 统一拦截广告域名。YouTube 附加 gvt2.com，微软和苹果国内分类优先直连，国际分类沿用对应策略组。保留部分登录和商店域名作为补充。
-4. 保留 SteamCN。接着依次匹配 cn、geolocation-!cn、GEOIP CN 和最终兜底。分类交集优先直连，前面的专用规则除外。
+4. Steam 下载沿用通用分流。其余流量依次匹配 cn、geolocation-!cn、GEOIP CN 和最终兜底。分类交集优先直连，前面的专用规则除外。
 
 参见[地区与自动测速](docs/Region-node-groups.md)。切换前核对生成结果包含 telegram、category-ads-all、youtube、microsoft@cn、microsoft、apple-cn、apple、cn、geolocation-!cn 九个 GEOSITE 标签，确认规则集可下载，DNS 出口和所选地区有可用节点。
 
 ## 外部规则更新
 
-三个 ACL4SSR 规则源通过 jsDelivr 的 `@master` 跟随上游，避免 MiSub 将原始 GitHub 地址改写为固定提交。CDN 和客户端各有缓存，更新可能延迟。GeoSite 和 GeoIP 由客户端独立更新。
+两个 ACL4SSR 规则源通过 jsDelivr 的 `@master` 跟随上游，避免 MiSub 将原始 GitHub 地址改写为固定提交。CDN 和客户端各有缓存，更新可能延迟。GeoSite 和 GeoIP 由客户端独立更新。
 
-- LocalAreaNetwork、UnBan 使用文本列表，SteamCN 使用 YAML，三者均为 `classical` 类型。
+- LocalAreaNetwork 和 UnBan 使用文本列表，均为 `classical` 类型。
 - 广告拦截只依赖本地 GeoSite 的域名分类，旧广告表的关键词和 IP 规则不再单独生效。`🛑 全球拦截` 同时负责 ULA 前缀拦截，切换到 DIRECT 会同时放行两类请求。
 - 流媒体及境外云主机按服务专用规则、通用域名、IP 归属及兜底顺序分流。
 
@@ -37,7 +37,7 @@ https://raw.githubusercontent.com/imauzzc/clash/main/config/Home_Routing.ini
 
 ## 更新
 
-1. 修改本仓库后，在 MiSub 刷新转换结果；如仍显示旧配置，可给 INI 地址加版本参数，例如 `?v=geo3`。
+1. 修改本仓库后，在 MiSub 刷新转换结果；如仍显示旧配置，可给 INI 地址加版本参数，例如 `?v=geo4`。
 2. 在 OpenClash / 客户端更新订阅。
 
 DNS 由 MiSub 内置生成器或「设置 → 服务集成 → DNS 覆写」管理。请保留 `🌐 DNS 出口` 策略组，否则 DNS 出口引用会失效。
