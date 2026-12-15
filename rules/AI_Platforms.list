@@ -1,0 +1,76 @@
+# AI platforms — self-maintained. Covers only Gemini / Claude / ChatGPT / Antigravity.
+# Explicit domains only. Match before GitHub, advertising and generic service rules.
+
+# === Gemini / Google AI ===
+DOMAIN,ai.google.dev
+DOMAIN,aistudio.google.com
+DOMAIN,bard.google.com
+DOMAIN,gemini.google.com
+DOMAIN,geminiweb-pa.clients.google.com
+DOMAIN,geminiweb-pa.clients6.google.com
+DOMAIN,generativelanguage.googleapis.com
+DOMAIN,notebooklm-pa.googleapis.com
+DOMAIN,notebooklm.google.com
+DOMAIN,robinfrontend-pa.googleapis.com
+DOMAIN,speechs3proto2-pa.googleapis.com
+DOMAIN,assistant-s3-pa.googleapis.com
+DOMAIN,proactivebackend-pa.googleapis.com
+DOMAIN,geller-pa.googleapis.com
+DOMAIN,signaler-pa.googleapis.com
+DOMAIN,signaler-pa.clients6.google.com
+DOMAIN,waa-pa.clients6.google.com
+DOMAIN,people-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN,alkalicore-pa.clients6.google.com
+DOMAIN,alkalicore-pa.googleapis.com
+DOMAIN,aisandbox-pa.googleapis.com
+DOMAIN-SUFFIX,makersuite.google.com
+DOMAIN-SUFFIX,notebooklm.google
+DOMAIN-SUFFIX,generativeai.google
+DOMAIN-SUFFIX,gemini.google
+DOMAIN-SUFFIX,labs.google
+DOMAIN,jules.google.com
+DOMAIN,jules.google
+DOMAIN,flow.google
+DOMAIN,opal.google
+DOMAIN,colab.research.google.com
+DOMAIN-SUFFIX,idx.google.com
+DOMAIN-SUFFIX,deepmind.com
+DOMAIN-SUFFIX,deepmind.google
+DOMAIN-SUFFIX,g.ai
+# Google cert validation; polluted DNS otherwise matches GEOIP,CN and times out.
+DOMAIN-SUFFIX,pki.goog
+
+# === Claude / Anthropic ===
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,claudemcpclient.com
+DOMAIN,servd-anthropic-website.b-cdn.net
+
+# === ChatGPT / OpenAI ===
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,openai.com
+DOMAIN-SUFFIX,openaiapi-site.azureedge.net
+DOMAIN,chat.openai.com.cdn.cloudflare.net
+# Login / feature-flag endpoints that affect availability.
+DOMAIN,openai-api.arkoselabs.com
+DOMAIN-SUFFIX,client-api.arkoselabs.com
+DOMAIN-SUFFIX,featuregates.org
+# Voice mode real-time transport.
+DOMAIN-SUFFIX,livekit.cloud
+
+# === Antigravity / Code Assist / Vertex AI ===
+DOMAIN-SUFFIX,antigravity.google
+DOMAIN,antigravity-unleash.goog
+DOMAIN,cloudaicompanion.googleapis.com
+DOMAIN-SUFFIX,aiplatform.googleapis.com
+DOMAIN,daily-cloudcode-pa.googleapis.com
+DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
+DOMAIN,autopush-cloudcode-pa.googleapis.com
+DOMAIN,aicode.googleapis.com
+DOMAIN,oauth2.googleapis.com

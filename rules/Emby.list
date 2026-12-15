@@ -1,0 +1,8 @@
+# Emby destination domains; reviewed 2026-11-25.
+# DOMAIN-SUFFIX matches the named domain and its subdomains only.
+# Scope: explicit server domains; no generic keywords, processes or shared IPs.
+# Only self-used servers are listed; third-party public entries were removed.
+
+# User-provided servers.
+DOMAIN-SUFFIX,liminalnet.us
+DOMAIN-SUFFIX,emby.edu.kg
