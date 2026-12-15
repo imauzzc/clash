@@ -1,21 +1,25 @@
 Clash 订阅转换规则
-Copyright (C) 2026 imauzzc
+Copyright © 2026 imauzzc
 
-本仓库的配置模板、规则列表与文档采用
-知识共享 署名-相同方式共享 4.0 国际许可协议（CC BY-SA 4.0）授权。
+本仓库的配置、列表和文档采用知识共享署名-相同方式共享 4.0 国际许可协议
+（CC BY-SA 4.0）。分享或改编时请保留适当署名和许可链接，注明所做修改。
+分发改编作品时须遵守相同方式共享条款。具体条件及免责声明以许可全文为准。
 
-许可全文：https://creativecommons.org/licenses/by-sa/4.0/legalcode.zh-hans
-协议摘要：https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans
+许可全文 https://creativecommons.org/licenses/by-sa/4.0/legalcode.zh-hans
+协议摘要 https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans
 
-你可以自由地共享（以任何媒介或格式复制、发行本作品）和演绎
-（修改、转换或以本作品为基础进行创作），包括商业目的，但需遵守：
+来源与改编记录
 
-- 署名：注明原作者、提供协议链接，并说明是否作出修改；
-- 相同方式共享：若对本作品进行修改或以它为基础创作，分发时
-  必须采用相同的许可协议，不得改用 MIT 等其他协议。
+ACL4SSR 项目采用 CC BY-SA 4.0，原作者及贡献者保留其作品的权利。
+项目主页 https://github.com/ACL4SSR/ACL4SSR
 
-本配置模板改编自 ACL4SSR（https://github.com/ACL4SSR/ACL4SSR），
-该项目同样以 CC BY-SA 4.0 发布。远程引用的第三方规则与列表版权归
-各自项目所有，遵循其各自条款。
+- config/Home_Routing.ini 源自 ACL4SSR_Online_Mini_Ai.ini。调整了策略组、
+  地区筛选和匹配顺序，加入本仓库的业务规则与 Mihomo GEO 分类。
+  https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/config/ACL4SSR_Online_Mini_Ai.ini
+- rules/LocalAreaNetwork.list 沿用原局域网规则的网段覆盖及路由器管理域名，
+  重新分组，移除项目标记和冗余 IPv6 网段，补充 home.arpa。
+  https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/LocalAreaNetwork.list
+- rules/Telegram_Compat.list 从 Telegram 列表选取三个兼容网段，放在地区规则之后。
+  https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Telegram.list
 
-本作品按“现状”提供，不附带任何形式的担保。
+上述链接用于注明来源。客户端另行下载的 GeoSite 和 GeoIP 数据库由各自项目授权。
