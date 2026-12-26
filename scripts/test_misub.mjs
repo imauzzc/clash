@@ -84,9 +84,9 @@ for (const isChinaClient of [false,true]) {
         return key + ',' + policy;
     });
     assert.deepEqual(sequence, expected);
-    assert.equal(sequence[5], 'GEOSITE,category-ads-all,🛑 全球拦截');
+    assert.equal(sequence[5], 'Ads_Lite.list,🛑 全球拦截');
     let last = -1;
-    for (const prefix of ['Block_ULA.list','LocalAreaNetwork.list','GEOSITE,category-ads-all',
+    for (const prefix of ['Block_ULA.list','LocalAreaNetwork.list','Ads_Lite.list',
         'Private_Space.list','Emby.list','Telegram_APAC.list','Telegram_US.list','Telegram_Other.list',
         'GEOSITE,telegram','AI_Platforms.list','GEOSITE,github','GEOSITE,youtube','GEOSITE,microsoft@cn',
         'GEOSITE,microsoft','GEOSITE,apple-cn','GEOSITE,apple','GEOSITE,cn','GEOSITE,geolocation-!cn',
