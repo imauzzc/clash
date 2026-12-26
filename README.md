@@ -16,7 +16,7 @@ https://raw.githubusercontent.com/imauzzc/clash/main/config/Home_Routing.ini
 
 目标客户端为 Mihomo，需要 GeoSite.dat 和支持 CN 的 GeoIP 数据。转换器应能透传 `[]GEOSITE`。按下列顺序首匹配生效。
 
-1. 拦截指定 ULA 前缀，处理局域网和 Google 国内例外，再由轻量广告列表 [Ads_Lite.list](rules/Ads_Lite.list) 过滤常见广告与埋点（替代体积庞大的 `GEOSITE,category-ads-all` 以降低路由器内存占用）。广告规则优先于下面所有业务，无额外白名单。
+1. 拦截指定 ULA 前缀，处理局域网和 Google 国内例外，再由上游自动更新的轻量广告规则 [AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（`AWAvenue-Ads-Rule-Surge-RULE-SET.list`，约 1,000 条）过滤常见广告与埋点，替代体积庞大的 `GEOSITE,category-ads-all` 以降低路由器内存占用。广告规则优先于下面所有业务，无额外白名单。
 2. 依次匹配私享空间、Emby、[Telegram 分区](docs/Telegram-routing.md)、AI、GitHub 和 YouTube。GitHub 使用 `GEOSITE,github`，部分库也会将 npm 归入此组。
 3. 微软及苹果国内分类优先直连，国际分类沿用对应策略组。保留部分登录和商店域名作为补充。
 4. Steam 下载沿用通用分流。其余流量依次匹配 cn、geolocation-!cn、GEOIP CN 和最终兜底。分类交集优先直连，前面的专用规则除外。
@@ -25,10 +25,10 @@ https://raw.githubusercontent.com/imauzzc/clash/main/config/Home_Routing.ini
 
 ## 规则维护
 
-模板中的 9 个远程规则集均由本仓库维护。转换器可以使用 CDN 缓存，客户端独立更新 GeoSite 和 GeoIP 数据库。
+模板中的 8 个自建远程规则集由本仓库维护，广告规则直接引用上游 [AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) 并由客户端定时自动更新。转换器可以使用 CDN 缓存，客户端独立更新 GeoSite 和 GeoIP 数据库。
 
 - 在 [LocalAreaNetwork.list](rules/LocalAreaNetwork.list) 中维护局域网直连。地址规则保留 `no-resolve`。必须先匹配 `Block_ULA.list`，否则 `fdbd::/16` 会被更宽的 `fc00::/7` 放行。
-- 广告拦截使用自维护轻量列表 [Ads_Lite.list](rules/Ads_Lite.list)，避免加载 20 万+ 行的 `GEOSITE,category-ads-all`。`🛑 全球拦截` 同时负责 ULA 前缀拦截，切换到 DIRECT 会同时放行两类请求。
+- 广告拦截使用上游轻量规则 `AWAvenue-Ads-Rule-Surge-RULE-SET.list`，避免加载 20 万+ 行的 `GEOSITE,category-ads-all`。`🛑 全球拦截` 同时负责 ULA 前缀拦截，切换到 DIRECT 会同时放行两类请求。
 - 流媒体及境外云主机按服务专用规则、通用域名、IP 归属及兜底顺序分流。
 
 ## 版本切换和验证

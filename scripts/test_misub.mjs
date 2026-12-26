@@ -75,7 +75,8 @@ for (const isChinaClient of [false,true]) {
         assert(groups.has(rule.split(',').at(-1)), rule);
         if (type !== 'RULE-SET') return rule;
         const p = providers[value];
-        assert(p && p.url.includes('imauzzc/clash') && p.format === 'text' && p.behavior === 'classical', rule);
+        const allowedSource = p && (p.url.includes('imauzzc/clash') || p.url.includes('TG-Twilight/AWAvenue-Ads-Rule'));
+        assert(allowedSource && p.format === 'text' && p.behavior === 'classical', rule);
         return p.url.split('/').at(-1) + ',' + rule.split(',').at(-1);
     });
     const expected = ini.split(/\r?\n/).filter(s => s.startsWith('ruleset=')).map(line => {
@@ -84,9 +85,9 @@ for (const isChinaClient of [false,true]) {
         return key + ',' + policy;
     });
     assert.deepEqual(sequence, expected);
-    assert.equal(sequence[5], 'Ads_Lite.list,🛑 全球拦截');
+    assert.equal(sequence[5], 'AWAvenue-Ads-Rule-Surge-RULE-SET.list,🛑 全球拦截');
     let last = -1;
-    for (const prefix of ['Block_ULA.list','LocalAreaNetwork.list','Ads_Lite.list',
+    for (const prefix of ['Block_ULA.list','LocalAreaNetwork.list','AWAvenue-Ads-Rule-Surge-RULE-SET.list',
         'Private_Space.list','Emby.list','Telegram_APAC.list','Telegram_US.list','Telegram_Other.list',
         'GEOSITE,telegram','AI_Platforms.list','GEOSITE,github','GEOSITE,youtube','GEOSITE,microsoft@cn',
         'GEOSITE,microsoft','GEOSITE,apple-cn','GEOSITE,apple','GEOSITE,cn','GEOSITE,geolocation-!cn',

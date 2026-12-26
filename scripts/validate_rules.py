@@ -6,6 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "https://raw.githubusercontent.com/imauzzc/clash/main/rules/"
+EXTERNAL_LISTS = {
+    "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list",
+}
 
 
 def check(ok, message):
@@ -89,7 +92,7 @@ def main():
         if value.startswith("[]GEOSITE,"):
             geo.add(value.split(",")[1])
             continue
-        if value in ("[]GEOIP,CN", "[]FINAL"):
+        if value in ("[]GEOIP,CN", "[]FINAL") or value in EXTERNAL_LISTS:
             continue
         if value.startswith("[]DOMAIN-SUFFIX,"):
             rows = [value[2:]]
